@@ -19,6 +19,10 @@ def main():
         )
         return 1
 
+    if "\n" in LETTER or "\r" in LETTER:
+        print("error: letter must be a single block of text", file=sys.stderr)
+        return 1
+
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
     os.makedirs(out_dir, exist_ok=True)
 
